@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر المغرب للمواد الغذائية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <!-- تصحيح مسار اللوغو -->
+                    <img src="logo.png" alt="متجر المغرب" class="logo-img">
+                </div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                        <li><a href="#products" class="nav-link">المنتجات</a></li>
+                        <li><a href="#categories" class="nav-link">الفئات</a></li>
+                        <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="ابحث عن المنتجات..." class="search-input">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    
+                    <button class="login-btn" onclick="showLoginModal()">تسجيل الدخول</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">أهلاً بكم في متجر المغرب</h1>
+                <p class="hero-subtitle">أجود المنتجات المغربية الطازجة والأصيلة</p>
+                <p class="hero-description">نقدم لكم أفضل المنتجات الغذائية المغربية الطازجة مع خدمة التوصيل السريع إلى باب منزلكم</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('products')">تسوق الآن</button>
+                    <button class="btn-secondary" onclick="scrollToSection('categories')">تصفح الفئات</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- تصحيح مسار صورة البطل -->
+                <img src="fresh-moroccan-tomatoes.png" alt="منتجات مغربية طازجة" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title">فئات المنتجات</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterProducts('vegetables')">
+                    <div class="category-icon">🥕</div>
+                    <h3>الخضروات</h3>
+                    <p>خضروات طازجة ومحلية</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('oils')">
+                    <div class="category-icon">🫒</div>
+                    <h3>الزيوت</h3>
+                    <p>زيوت طبيعية وأصيلة</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('dairy')">
+                    <div class="category-icon">🥛</div>
+                    <h3>الألبان</h3>
+                    <p>منتجات الألبان الطازجة</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('legumes')">
+                    <div class="category-icon">🫘</div>
+                    <h3>القطاني</h3>
+                    <p>بقوليات عالية الجودة</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('nuts')">
+                    <div class="category-icon">🥜</div>
+                    <h3>المكسرات</h3>
+                    <p>مكسرات طازجة ومقرمشة</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('honey')">
+                    <div class="category-icon">🍯</div>
+                    <h3>العسل</h3>
+                    <p>عسل طبيعي مغربي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title">المنتجات المميزة</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+                    <button class="filter-btn" onclick="filterProducts('vegetables')">الخضروات</button>
+                    <button class="filter-btn" onclick="filterProducts('oils')">الزيوت</button>
+                    <button class="filter-btn" onclick="filterProducts('dairy')">الألبان</button>
+                    <button class="filter-btn" onclick="filterProducts('legumes')">القطاني</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <!-- تصحيح مسار اللوغو في التذييل -->
+                        <img src="logo.png" alt="متجر المغرب" class="logo-img">
+                    </div>
+                    <p>متجرك المفضل للمنتجات المغربية الأصيلة والطازجة</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#categories">الفئات</a></li>
+                        <li><a href="admin.html">لوحة التحكم</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +212 123 456 789</p>
+                        <p><i class="fas fa-envelope"></i> info@moroccanstore.ma</p>
+                        <p><i class="fas fa-map-marker-alt"></i> الدار البيضاء، المغرب</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 متجر المغرب للمواد الغذائية. جميع الحقوق محفوظة.</p>
+                <p>تطوير: <strong>Youness Amraoui</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showLogin()">تسجيل الدخول</button>
+                    <button class="auth-tab" onclick="showRegister()">إنشاء حساب</button>
+                </div>
+                
+                <div id="loginForm" class="auth-form">
+                    <h2>تسجيل الدخول</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <input type="email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="كلمة المرور" required>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">دخول</button>
+                    </form>
+                </div>
+                
+                <div id="registerForm" class="auth-form hidden">
+                    <h2>إنشاء حساب جديد</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <input type="text" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="كلمة المرور" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="رقم الهاتف" required>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">إنشاء حساب</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>المجموع: <span id="cartTotal">0</span> درهم</strong>
+            </div>
+            <button class="btn-primary full-width" onclick="checkout()">إتمام الطلب</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
